@@ -309,7 +309,7 @@ export default function LiveStudio() {
           cable.connected = true;
           setCircuitSuccess(true);
           setLabStatusText("💡 สำเร็จ! ต่อสายไฟครบวงจร หลอดไฟสว่างโร่เลย! (+10 Duck Coins)");
-          window.parent.postMessage({ type: "AWARD_COINS", coins: 10, reason: "ต่อวงจรไฟฟ้ากระแสตรงสำเร็จ" }, "*");
+          (window.opener || window.parent).postMessage({ type: "AWARD_COINS", coins: 10, reason: "ต่อวงจรไฟฟ้ากระแสตรงสำเร็จ" }, "*");
           selectedLabElement.current = null;
         }
       }
@@ -344,7 +344,7 @@ export default function LiveStudio() {
       
       if (Math.abs(ph - 7.0) < 0.5 && nextAcid > 20 && nextBase > 20) {
         setLabStatusText(`🧪 สำเร็จ! ผสมกรดและเบสได้ค่า pH ${ph.toFixed(1)} (เกลือเป็นกลาง) (+10 Duck Coins)`);
-        window.parent.postMessage({ type: "AWARD_COINS", coins: 10, reason: "ผสมปฏิกิริยาเคมีสะเทินเกลือกลางสำเร็จ" }, "*");
+        (window.opener || window.parent).postMessage({ type: "AWARD_COINS", coins: 10, reason: "ผสมปฏิกิริยาเคมีสะเทินเกลือกลางสำเร็จ" }, "*");
       }
     }
   };
@@ -564,7 +564,7 @@ export default function LiveStudio() {
     กรุณาเขียนโน้ตสรุปบทเรียนและเกร็ดความรู้ (Class Summary Sheet) ที่มีความเป็นมืออาชีพ สวยงาม และน่าอ่านเป็นข้อๆ ในรูปแบบ Markdown ภาษาไทย`;
     
     // Post to parent GAS
-    window.parent.postMessage({
+    (window.opener || window.parent).postMessage({
       type: "CALL_AI_SUMMARY",
       prompt: prompt
     }, "*");
@@ -574,12 +574,12 @@ export default function LiveStudio() {
   // Main control commands to post to parent
   // ----------------------------------------------------
   const triggerCloseStudio = () => {
-    window.parent.postMessage({ type: "CLOSE_STUDIO" }, "*");
+    (window.opener || window.parent).postMessage({ type: "CLOSE_STUDIO" }, "*");
   };
 
   const triggerStopLive = () => {
     if (confirm("ต้องการสิ้นสุดห้องเรียนไลฟ์สดหรือไม่?")) {
-      window.parent.postMessage({ type: "STOP_LIVESTREAM" }, "*");
+      (window.opener || window.parent).postMessage({ type: "STOP_LIVESTREAM" }, "*");
     }
   };
 
